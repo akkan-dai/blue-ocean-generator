@@ -29,7 +29,7 @@ function parseMarkdown(md: string): string {
     .replace(/\n\n/g, "</p><p>")
     .replace(/^[-•] (.+)$/gm, "<li>$1</li>")
     .replace(/^\d+\. (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(<li>.*?<\/li>)(\s*<li>.*?<\/li>)*/gs, (match) => `<ul>${match}</ul>`);
+    html = html.replace(/(<li>[\s\S]*?<\/li>)(\s*<li>[\s\S]*?<\/li>)*/g, (match) => `<ul>${match}</ul>`);
   html = `<p>${html}</p>`;
   html = html
     .replace(/<p>\s*<\/p>/g, "")
